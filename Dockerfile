@@ -1,4 +1,4 @@
-From eclipse-temurin:17-jre AS builder
+From eclipse-temurin:17-jdk AS builder
 RUN apt update && apt install maven git -y
 RUN git clone https://github.com/devopsdash420/java-webapp-new.git /build
 
