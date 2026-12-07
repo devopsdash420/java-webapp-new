@@ -7,6 +7,6 @@ RUN mvn clean install
 
 From eclipse-temurin:17-jre
 WORKDIR /app
-COPY --from=builder build/target/*.jar app.jar
+COPY --from=builder /build/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]
