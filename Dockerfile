@@ -1,9 +1,12 @@
-From eclipse-temurin:17-jre
+From eclipse-temurin:17-jre AS builder
 RUN apt update && apt install maven git -y
-RUN git clone https://github.com/devopsdash420/java-webapp-new.git
-RUN cd java-webapp-new && mvn clean install
+RUN git clone https://github.com/devopsdash420/java-webapp-new.git /build
 
+WORKDIR /build
+RUN mvn clean install
+
+From eclipse-temurin:17-jre
 WORKDIR /app
-COPY target/*.jar app.jar
+COPY --from=builder build/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]
