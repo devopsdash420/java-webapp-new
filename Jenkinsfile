@@ -2,13 +2,13 @@ pipeline {
     agent any
 
     stages {
-        stage ('Checkout') {
+        stage('Checkout') {
             steps {
                 echo 'Checking out source code from Git repository...'
                 checkout scm
             }
         }
-        stage ('Build and test') {
+        stage('Build and test') {
             steps {
                 echo 'Bulding and testing the application...'
                 sh '''
@@ -23,7 +23,7 @@ pipeline {
                 }
             }
         }
-    }
+    
         stage('Archiving artifacts') {
             steps {
                 echo 'Archiving genarated JAR..'
@@ -59,15 +59,16 @@ pipeline {
                 }
             }
         }
-        post {
-            success {
-                echo 'Pipeline compleated successfully!'
-            }
-            failure {
-                echo 'Pipeline failed!. Check the console output'
-            }
-            always {
-                echo 'Pipeline execution completed.'
-            }
+    }    
+    post {
+        success {
+            echo 'Pipeline compleated successfully!'
         }
+        failure {
+            echo 'Pipeline failed!. Check the console output'
+        }
+        always {
+            echo 'Pipeline execution completed.'
+        }
+    }
 }
