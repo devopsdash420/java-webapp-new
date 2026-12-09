@@ -46,15 +46,9 @@ pipeline {
             steps {
                 echo 'Waiting for SonarQube Quality Gate result...'
 
-                timeout(time: 60, unit: 'MINUTES') {
-                    script {
-                        def qualitygate = waitForQualityGate
-
-                        if (qualitygate.status != 'OK') {
-                            error "Qulity gate failed: ${qualitygate.status}"
-                        } 
-
-                        echo 'SonarQube Quality Gate passed!'
+                timeout(time: 1, unit: 'HOURS') {
+                    waitForQualityGate abortPipeline: true
+                    echo 'SonarQube Quality Gate passed!'
                     }
                     
                 }
