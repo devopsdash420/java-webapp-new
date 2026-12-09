@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    environment {
+        DOCKERHUB_USER = 'kubedimuthu'
+        IMAGE_NAME = "${DOCKERHUB_USER}/javawebapp"
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
+
 
     stages {
         stage('Checkout') {
@@ -51,6 +57,28 @@ pipeline {
                     echo 'SonarQube Quality Gate passed!'
                     }
                     
+                }
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                sh "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} -t ${IMAGE_NAME}:latest ."
+            }
+        }
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsID: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_TOKEN'
+                    )]) {
+                    sh '''
+                        echo "$DOCKER_TOKEN" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker push "${IMAGE_NAME}:${IMAGE_TAG}"
+                        docker push "${IMAGE_NAME}:latest"
+
+                        docker logout
+                    '''
                 }
             }
         }
