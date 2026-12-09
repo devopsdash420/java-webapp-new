@@ -82,16 +82,6 @@ pipeline {
             }
         }
         
-    post {
-        success {
-            echo 'Pipeline compleated successfully!'
-        }
-        failure {
-            echo 'Pipeline failed!. Check the console output'
-        }
-        always {
-            echo 'Pipeline execution completed.'
-        }
-        }
+     
     }
 }
