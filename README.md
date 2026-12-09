@@ -33,4 +33,4 @@ This application will be used to practice:
 - Kubernetes deployment
 
 Author
-IT Wizard - DDDDD
+IT Wizard - DDDDDD
