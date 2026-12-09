@@ -1,6 +1,7 @@
 pipeline {
     agent any
 
+
     stages {
         stage('Checkout') {
             steps {
@@ -37,7 +38,7 @@ pipeline {
                 echo 'Start Sonarqube Analysis...'
 
                 withSonarQubeEnv('SonarQube') {
-                  sh './mvnw sonar:sonar'     
+                  sh './mvnw -e sonar:sonar'     
                 }
             }
         }
