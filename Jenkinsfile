@@ -54,7 +54,7 @@ pipeline {
                 }
             }
         }
-    }    
+        
     post {
         success {
             echo 'Pipeline compleated successfully!'
