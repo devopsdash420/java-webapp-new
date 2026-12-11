@@ -20,5 +20,5 @@
       command: kubectl apply -f /opt/k8s/service.yaml
 
     - name: Wait for application rollout
-      command: kubectl rollout status deployment/java-webapp --timeout=180s
+      command: kubectl rollout status deployment/java-webapp-new --timeout=180s
       changed_when: false
