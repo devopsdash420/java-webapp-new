@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 
 metadata:
-  name: java-webapp-new
+  name: java-webapp
 
 spec:
   replicas: 2
@@ -35,4 +35,3 @@ spec:
             port: 8080
           initialDelaySeconds: 30
           periodSeconds: 20
-          
