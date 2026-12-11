@@ -1,0 +1,24 @@
+---
+- name: Deploy Java application to Minikube
+  hosts: kubernetes
+  become: false
+
+  tasks:
+    - name: Check Kubernetes connectivity
+      command: kubectl get nodes
+      register: kubernetes_nodes
+      changed_when: false
+
+    - name: Display Kubernetes nodes
+      debug:
+        var: kubernetes_nodes.stdout
+
+    - name: Apply Kubernetes deployment
+      command: kubectl apply -f /opt/k8s/deployment.yaml
+
+    - name: Apply Kubernetes service
+      command: kubectl apply -f /opt/k8s/service.yaml
+
+    - name: Wait for application rollout
+      command: kubectl rollout status deployment/java-webapp --timeout=180s
+      changed_when: false
