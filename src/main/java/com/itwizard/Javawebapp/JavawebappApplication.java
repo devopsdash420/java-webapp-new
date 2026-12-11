@@ -1,4 +1,4 @@
-package com.itwizard.Javawebapp;
+package com.itwizard.javawebapp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
