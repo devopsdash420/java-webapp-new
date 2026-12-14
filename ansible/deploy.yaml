@@ -2,22 +2,31 @@
 - name: Deploy Java application to Minikube
   hosts: kubernetes
   become: false
-
+  
+  vars:
+    k8s_directory: /opt/k8s
+   
   tasks:
     - name: Check Kubernetes connectivity
       command: kubectl get nodes
       register: kubernetes_nodes
       changed_when: false
 
-    - name: Display Kubernetes nodes
-      debug:
-        var: kubernetes_nodes.stdout
+    - name: Create Kubernetes manifest directory
+      file:
+        path: "{{ k8s_directory }}"
+        state: directory
+
+    - name: Generate deployment manifest with image tag
+      template:
+        src: "{{ playbook_dir }}/../k8s/deployment.yaml.j2"
+        dest: "{{ k8s_directory }}/deployment.yaml"
 
     - name: Apply Kubernetes deployment
-      command: kubectl apply -f /opt/k8s/deployment.yaml
+      command: kubectl apply -f {{ k8s_directory }}/deployment.yaml
 
     - name: Apply Kubernetes service
-      command: kubectl apply -f /opt/k8s/service.yaml
+      command: kubectl apply -f {{ k8s_directory }}/service.yaml
 
     - name: Wait for application rollout
       command: kubectl rollout status deployment/java-webapp-new --timeout=180s

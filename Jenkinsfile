@@ -2,8 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = 'kubedimuthu'
-        IMAGE_NAME = "${DOCKERHUB_USER}/javawebapp"
+        IMAGE_NAME = 'kubedimuthu/javawebapp'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
     }
 
@@ -81,7 +80,19 @@ pipeline {
                 }
             }
         }
+        stage('Deploy to Kubernetes using Ansible') {
+            steps {
+                sh '''
+                    ansible-playbook \
+                        -i /opt/ansible/inventory \
+                        ansible/deploy.yaml \
+                        --private-key /var/lib/jenkins/.ssh/k8s_deploy_key \
+                        -e "image_name=$IMAGE_NAME" \
+                        -e "image_tag=$IMAGE_TAG"
+                '''
+
+            }
+        }
         
-     
     }
 }
