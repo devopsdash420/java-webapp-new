@@ -1,7 +1,7 @@
 ---
 - name: Deploy Java application to Minikube
   hosts: kubernetes
-  become: false
+  become: true
   
   vars:
     k8s_directory: /opt/k8s
