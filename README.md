@@ -110,8 +110,7 @@ Jenkins (CI/CD Orchestration)
 
 ## Repository Structure
 
-The layout below describes the expected project organization. Some
-configuration filenames may differ in your working copy.
+The layout below describes the expected project organization.
 
 ``` text
 java-webapp-new/
