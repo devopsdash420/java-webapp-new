@@ -8,7 +8,7 @@
    
   tasks:
     - name: Check Kubernetes connectivity
-      command: kubectl get nodes
+      command: minikube kubectl -- get nodes
       register: kubernetes_nodes
       changed_when: false
 
@@ -23,11 +23,11 @@
         dest: "{{ k8s_directory }}/deployment.yaml"
 
     - name: Apply Kubernetes deployment
-      command: kubectl apply -f {{ k8s_directory }}/deployment.yaml
+      command: minikube kubectl -- apply -f {{ k8s_directory }}/deployment.yaml
 
     - name: Apply Kubernetes service
-      command: kubectl apply -f {{ k8s_directory }}/service.yaml
+      command: minikube kubectl -- apply -f {{ k8s_directory }}/service.yaml
 
     - name: Wait for application rollout
-      command: kubectl rollout status deployment/java-webapp-new --timeout=180s
+      command: minikube kubectl -- rollout status deployment/java-webapp-new --timeout=180s
       changed_when: false
