@@ -29,5 +29,5 @@
       command: minikube kubectl -- apply -f {{ k8s_directory }}/service.yaml
 
     - name: Wait for application rollout
-      command: minikube kubectl -- rollout status deployment/java-webapp-new --timeout=180s
+      command: minikube kubectl -- rollout status deployment/java-webapp --timeout=180s
       changed_when: false
