@@ -1,10 +1,10 @@
 ---
 - name: Deploy Java application to Minikube
   hosts: kubernetes
-  become: true
+  become: false
   
   vars:
-    k8s_directory: /opt/k8s
+    k8s_directory: /home/dprofileadmin/k8s
    
   tasks:
     - name: Check Kubernetes connectivity
